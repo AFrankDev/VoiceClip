@@ -1,0 +1,4 @@
+# Build / local artifacts (not part of the source tree)
+.venv/
+__pycache__/
+*.pyc

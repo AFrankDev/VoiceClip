@@ -1,0 +1,37 @@
+VoiceClip
+Copyright 2026 Arthur Frank
+
+This product includes software developed by the VoiceClip project.
+
+-------------------------------------------------------------------------------
+Bundled third-party components (shipped inside the distributed package):
+
+- sherpa-onnx — Apache License 2.0
+  Copyright the sherpa-onnx authors — https://github.com/k2-fsa/sherpa-onnx
+
+- CPython 3.14 (interpreter used to run the app) — Python Software Foundation
+  License 2.0 — https://www.python.org/
+
+- dbus_next 0.2.3 — MIT License
+  Copyright (c) 2019 Tony Crisci
+
+- python-xlib 0.33 — GNU Lesser General Public License v2.1
+  https://github.com/python-xlib/python-xlib
+
+- six 1.17.0 — BSD 3-Clause License
+  Copyright (c) 2010-2024 Benjamin Peterson
+
+- PipeWire pw-cat / pw-play (audio capture helpers) — MIT License
+  https://pipewire.org/
+
+- wl-clipboard (wl-copy helper) — MIT License
+  https://github.com/bugaevc/wl-clipboard
+
+- xclip (helper, included when present at build time) — GNU General Public
+  License v2 — https://github.com/astrand/xclip
+
+System requirements that are NOT bundled: GTK 4 / GLib / GObject Introspection
+(LGPL-2.1+), the PipeWire runtime.
+
+Full license texts: LICENSE (Apache-2.0) and the licenses/ directory in
+/usr/share/doc/voiceclip/ of the installed package.
