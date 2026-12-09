@@ -1,0 +1,14 @@
+Package: voiceclip
+Version: 0.0.1
+Section: sound
+Priority: optional
+Architecture: amd64
+Maintainer: VoiceClip <voiceclip@local>
+Installed-Size: 125552
+Depends: python3 (>= 3.14), python3-gi, python3-gi-cairo, gir1.2-gtk-4.0, libgtk-4-1, pipewire-bin, wl-clipboard | xclip
+Description: Lightweight streaming speech-to-text dictation for Linux
+ Press a hotkey, speak, and the text lands in your clipboard while you
+ talk. Ships with a small English model, supports additional models
+ downloaded from Hugging Face mirrors. Runs on CPU with low memory use.
+ Includes real-time multi-stage noise reduction (high-pass, AGC, echo
+ cancellation, neural denoise, VAD) with lecture/meeting/interview presets.

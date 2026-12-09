@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=VoiceClip
+GenericName=Speech-to-Text Dictation
+Comment=Lightweight streaming speech-to-text with clipboard copy
+Exec=voiceclip
+Icon=voiceclip
+Terminal=false
+Type=Application
+Categories=Utility;AudioVideo;Audio;
+StartupWMClass=voiceclip
+Keywords=speech;dictation;transcribe;clipboard;voice;
