@@ -6,6 +6,12 @@
 Lightweight streaming speech-to-text dictation for Linux. Press one hotkey,
 speak, press again — the text lands in your clipboard while you talk.
 
+## Demo
+
+![VoiceClip demo: live transcription while speaking](media/demo.mp4)
+
+Speak, and the transcript appears in the popup while you talk.
+
 - Live transcription while you speak, with a smooth frequency waveform that
   moves with your voice
 - Floating popup at the top of the screen shows the live transcript — keep
