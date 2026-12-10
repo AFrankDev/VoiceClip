@@ -8,7 +8,7 @@ speak, press again — the text lands in your clipboard while you talk.
 
 ## Demo
 
-<video src="https://github.com/AFrankDev/VoiceClip/raw/main/media/demo.mp4" controls width="582" muted loop playsinline></video>
+![VoiceClip in action: live transcript while speaking](media/screenshot.png)
 
 Speak, and the transcript appears in the popup while you talk.
 
