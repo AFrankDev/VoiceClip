@@ -10,8 +10,6 @@ speak, press again — the text lands in your clipboard while you talk.
 
 ![VoiceClip in action: live transcript while speaking](media/screenshot.png)
 
-Speak, and the transcript appears in the popup while you talk.
-
 - Live transcription while you speak, with a smooth frequency waveform that
   moves with your voice
 - Floating popup at the top of the screen shows the live transcript — keep
@@ -39,16 +37,17 @@ Speak, and the transcript appears in the popup while you talk.
 
 ## Install
 
-One command — everything (app, dependencies, default model, icons, menu entry)
-is bundled:
+Grab `voiceclip_0.0.1_x86_64.deb` from the [Releases](../../releases) page —
+everything (app, dependencies, default model, icons, menu entry) is bundled —
+then:
 
 ```sh
 sudo dpkg -i voiceclip_0.0.1_x86_64.deb
 voiceclip
 ```
 
-Build the package with `tools/build_deb.sh`, or install from a source
-checkout with `./install.sh`.
+Prefer building it yourself? Use `tools/build_deb.sh`, or install from a
+source checkout with `./install.sh`.
 
 ## Use
 
