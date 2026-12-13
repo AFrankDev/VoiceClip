@@ -7,7 +7,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Gdk", "4.0")
 from gi.repository import GLib, Gdk, Gtk, Pango
 
-from . import config, x11hints
+from . import config, screeninfo, x11hints
 from .waveform import WaveformView
 
 TOP_MARGIN = 36
@@ -213,17 +213,27 @@ class DictationPopup(Gtk.Window):
         if self._drag_active:
             return False
         w = self.get_width() or MAX_WIDTH
-        sw, sh = x11hints.screen_size()
+        # Per-monitor Gdk geometry (logical px + scale): correct on
+        # 1080p..8K, HiDPI, multi-monitor and Wayland, unlike the old
+        # X11-only global screen read with its hardcoded 1920x1080 fallback.
+        mx, my, mw, mh, scale = screeninfo.monitor_rect(self)
         if self._user_pos is not None:
-
-            x = max(0, min(self._user_pos[0], sw - w))
-            y = max(0, min(self._user_pos[1], sh - 40))
+            # Saved positions come from X11 physical coords (possibly from a
+            # different resolution/machine) - bring them into this monitor's
+            # logical space, then clamp so they can never land off-screen.
+            lx = self._user_pos[0] / scale
+            ly = self._user_pos[1] / scale
+            x = max(mx, min(lx, mx + mw - w))
+            y = max(my, min(ly, my + mh - 40))
         else:
-            cx = sw - FALLBACK_ICON_DX
+            cx = mx + mw - FALLBACK_ICON_DX
             x = cx - w // 2
-            x = max(4, min(x, sw - w - 4))
-            y = TOP_MARGIN
-        x11hints.move(self, x, y)
+            x = max(mx + 4, min(x, mx + mw - w - 4))
+            y = my + TOP_MARGIN
+        # x11hints.move takes X11 physical pixels; scale up from logical.
+        # On pure Wayland move() returns False and the compositor places the
+        # popup (GTK4 apps cannot set absolute positions there).
+        x11hints.move(self, round(x * scale), round(y * scale))
         self._positioned = True
         return False
 
