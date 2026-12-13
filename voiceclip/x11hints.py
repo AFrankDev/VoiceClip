@@ -88,7 +88,6 @@ def _drop_display() -> None:
     _DISP = None
 
 _DISP = None
-_SCREEN: tuple[int, int] | None = None
 
 def move(window, x: int, y: int) -> bool:
     xid = _xid(window)
@@ -153,12 +152,12 @@ def raise_window(window) -> bool:
     return False
 
 def screen_size() -> tuple[int, int]:
-    global _SCREEN
-    if _SCREEN is not None:
-        return _SCREEN
-    try:
-        s = _display().screen()
-        _SCREEN = (s.width_in_pixels, s.height_in_pixels)
-        return _SCREEN
-    except Exception:
-        return 1920, 1080
+    # Physical size of the primary monitor, from portable Gdk geometry
+    # (screeninfo) instead of the old X11-only read with a hardcoded
+    # 1920x1080 fallback: correct on Wayland, HiDPI (logical x scale),
+    # multi-monitor, and when python-xlib/XWayland are absent. Not cached -
+    # resolution changes must be picked up live.
+    from . import screeninfo
+
+    _x, _y, w, h, scale = screeninfo.primary_rect()
+    return w * scale, h * scale
