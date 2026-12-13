@@ -184,7 +184,7 @@ def _api_json(url: str) -> dict:
     last_exc = None
     for attempt in range(4):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "voiceclip/0.0.1"})
+            req = urllib.request.Request(url, headers={"User-Agent": "voiceclip/0.0.2"})
             with urllib.request.urlopen(req, timeout=30) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except Exception as exc:
@@ -216,7 +216,7 @@ def _fetch_url_to(url: str, target: Path, progress_cb=None, label: str = "") -> 
     last_exc = None
     for attempt in range(4):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "voiceclip/0.0.1"})
+            req = urllib.request.Request(url, headers={"User-Agent": "voiceclip/0.0.2"})
             with urllib.request.urlopen(req, timeout=60) as resp:
                 declared = resp.headers.get("Content-Length")
                 declared = int(declared) if declared else None
