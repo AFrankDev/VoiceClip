@@ -12,7 +12,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Gdk", "4.0")
 from gi.repository import GLib, Gdk, Gio, Gtk, Pango
 
-from . import APP_TITLE, VERSION_LABEL, catalog, config, punctuator, textpost, x11hints
+from . import APP_TITLE, VERSION_LABEL, catalog, config, punctuator, screeninfo, textpost, x11hints
 from .controller import (
     STATE_FINISHING,
     STATE_IDLE,
@@ -320,14 +320,28 @@ class VoiceClipApp:
             return False
         w, h = self.window.get_width(), self.window.get_height()
         if w > 50 and h > 50:
-            self.window.set_size_request(w, h)
+            # Clamp against the real monitor before locking the size: a WM
+            # that mapped us maximized/tiled must not freeze a screen-sized
+            # window forever ("opens full screen, dimensions don't work").
+            cw, ch = screeninfo.clamp_size(
+                w, h, screeninfo.monitor_rect(self.window)
+            )
+            if (cw, ch) != (w, h):
+                try:
+                    self.window.unmaximize()
+                except Exception:
+                    pass
+            self.window.set_size_request(cw, ch)
             self.window.set_resizable(False)
         return False
 
     def _fit_to_main(self, win: Gtk.Window) -> None:
         if self.window is not None:
-            w = self.window.get_width() or 580
-            h = self.window.get_height() or 560
+            w = self.window.get_width() or screeninfo.DEFAULT_W
+            h = self.window.get_height() or screeninfo.DEFAULT_H
+            w, h = screeninfo.clamp_size(
+                w, h, screeninfo.monitor_rect(self.window)
+            )
             win.set_default_size(w, h)
         win.set_resizable(False)
         win.set_transient_for(self.window)
@@ -942,7 +956,10 @@ class VoiceClipApp:
         if backend == "none":
             self.hotkey_label.set_text(f"Global hotkey: {label} (not bound) - {event.get('message', '')}")
         else:
-            self.hotkey_label.set_text(f"Global hotkey: {label}")
+            # Show which backend bound it (portal / gnome / x11 / evdev) so
+            # cross-distro support is visible and debuggable in Settings.
+            via = f" \u00b7 {backend}" if backend and backend != "none" else ""
+            self.hotkey_label.set_text(f"Global hotkey: {label}{via}")
         self._update_statusbar()
 
     def _build_model_window(self) -> Gtk.Window:
