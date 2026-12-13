@@ -108,6 +108,14 @@ def load() -> dict:
                 pass
             if d.name in removed_models or not has_tokens:
                 shutil.rmtree(d, ignore_errors=True)
+    # Refresh the stored release version on upgrade (display/metadata only -
+    # never resets any other setting).
+    if cfg.get("version") != __version__:
+        cfg["version"] = __version__
+        try:
+            save(cfg)
+        except OSError:
+            pass
     return cfg
 
 def save(cfg: dict) -> None:
