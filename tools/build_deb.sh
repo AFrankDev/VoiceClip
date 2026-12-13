@@ -1,12 +1,12 @@
 #!/bin/bash
 # Build voiceclip_<version>_<arch>.deb - self-contained, one-command install:
-#   sudo dpkg -i voiceclip_0.0.1_x86_64.deb
+#   sudo dpkg -i voiceclip_0.0.2_x86_64.deb
 set -e
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # Single release version: dpkg control Version and the in-app display version
-# (__version__ in voiceclip/__init__.py) both read 0.0.1. No revision tags.
-VERSION="0.0.1"
+# (__version__ in voiceclip/__init__.py) both read 0.0.2. No revision tags.
+VERSION="0.0.2"
 ARCH="x86_64"
 DPKG_ARCH="amd64"
 PKG="voiceclip_${VERSION}_${ARCH}"
