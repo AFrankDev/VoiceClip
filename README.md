@@ -16,8 +16,9 @@ speak, press again — the text lands in your clipboard while you talk.
   working in other windows
 - Top-bar icon with the VoiceClip logo: Show / Toggle dictation / Settings / Quit
 - Closing the window shrinks the app to the top bar; the hotkey keeps working
-- Global hotkey start/stop (registered through system settings, changeable in
-  Settings)
+- Global hotkey start/stop — binds through whichever mechanism your desktop
+  provides (freedesktop portal on GNOME/KDE/modern Wayland, GNOME settings,
+  an X11 root grab, or evdev as the universal fallback), changeable in Settings
 - Newest dictation always replaces the previous clipboard content
 - Readable output: sentence casing and full stops instead of ALL CAPS
 - Real-time multi-stage noise reduction (high-pass, AGC, echo cancellation,
@@ -35,19 +36,25 @@ speak, press again — the text lands in your clipboard while you talk.
 - Python 3.14+
 - `wl-clipboard` (Wayland) or `xclip` (X11)
 
+The global hotkey needs no extra setup on GNOME, KDE or X11 sessions. On
+minimal/window-manager setups it falls back to evdev, which reads
+`/dev/input` — if that is not permitted for your user, run
+`sudo usermod -aG input $USER` and log out/in once (portal/GNOME/X11 backends
+never need this).
+
 ## Install
 
-Grab `voiceclip_0.0.1_x86_64.deb` from the [Releases](../../releases) page —
+Grab `voiceclip_0.0.2_x86_64.deb` from the [Releases](../../releases) page —
 everything (app, dependencies, default model, icons, menu entry) is bundled —
 then:
 
 ```sh
-sudo dpkg -i voiceclip_0.0.1_x86_64.deb
+sudo dpkg -i voiceclip_0.0.2_x86_64.deb
 voiceclip
 ```
 
-Prefer building it yourself? Use `tools/build_deb.sh`, or install from a
-source checkout with `./install.sh`.
+Build the package with `tools/build_deb.sh`, or install from a source
+checkout with `./install.sh`.
 
 ## Use
 
@@ -94,7 +101,7 @@ voiceclip --version       # print version
 
 ```sh
 ./install.sh                          # virtualenv + dependencies + launcher
-tools/build_deb.sh                    # produce voiceclip_0.0.1_x86_64.deb
+tools/build_deb.sh                    # produce voiceclip_0.0.2_x86_64.deb
 ```
 
 `tools/build_deb.sh` packages the app, the vendored runtime dependencies and
