@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/wordmark.png" alt="VoiceClip" width="420">
+  <img src="assets/VoiceClip.png" alt="VoiceClip" width="420">
 </p>
 
 # VoiceClip: streaming speech-to-text dictation
