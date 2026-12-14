@@ -3,22 +3,17 @@
 > **Beta software.** VoiceClip is in beta — core features work and are tested,
 > but expect rough edges and possible breaking changes between releases.
 
-> **Now at 0.0.2 — the cross-distribution release.** Works on every Linux
-> desktop (GNOME, KDE, XFCE, i3, and more), not just the machine it was
-> developed on. [Release notes and downloads](../../releases/tag/v0.0.2)
-
-> **Windows version coming very soon.** Linux builds are available today; the
-> native Windows build is the next milestone.
-
-> **Your voice never leaves your device.** No cloud, no accounts — your
-> meetings and lectures are transcribed on-device and stay there.
+> **0.0.2 is out — VoiceClip now runs on every Linux desktop**, not just the
+> machine it was built on: GNOME, KDE, XFCE, i3 and more.
+> [Release notes and downloads](../../releases/tag/v0.0.2)
+>
+> **Windows build coming soon.** Linux is available today.
+>
+> **Fully on-device.** Your voice never leaves your machine — no cloud,
+> no accounts.
 
 Lightweight streaming speech-to-text dictation for Linux. Press one hotkey,
 speak, press again — the text lands in your clipboard while you talk.
-
-## Demo
-
-![VoiceClip in action: live transcript while speaking](media/screenshot.png)
 
 - Live transcription while you speak, with a smooth frequency waveform that
   moves with your voice
