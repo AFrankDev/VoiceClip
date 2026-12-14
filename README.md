@@ -4,6 +4,8 @@
 
 # VoiceClip
 
+**English** | [中文](README.zh-CN.md) | [Русский](README.ru.md)
+
 > **Beta software.** VoiceClip is in beta — core features work and are tested,
 > but expect rough edges and possible breaking changes between releases.
 
