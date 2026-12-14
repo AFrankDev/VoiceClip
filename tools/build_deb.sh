@@ -1,6 +1,7 @@
 #!/bin/bash
-# Build voiceclip_<version>_<arch>.deb - self-contained, one-command install:
-#   sudo dpkg -i voiceclip_0.0.2_x86_64.deb
+# Build VoiceClip-Desktop-v<version>-Linux-<arch>.deb - self-contained,
+# one-command install:
+#   sudo dpkg -i VoiceClip-Desktop-v0.0.2-Linux-x86_64.deb
 set -e
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -9,7 +10,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 VERSION="0.0.2"
 ARCH="x86_64"
 DPKG_ARCH="amd64"
-PKG="voiceclip_${VERSION}_${ARCH}"
+PKG="VoiceClip-Desktop-v${VERSION}-Linux-${ARCH}"
 SITE="$ROOT/.venv/lib/python3.14/site-packages"
 STAGE="$(mktemp -d)/$PKG"
 

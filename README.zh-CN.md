@@ -15,8 +15,8 @@
 >
 > **完全在本机运行。** 你的声音不会离开这台电脑——没有云端，没有账号。
 
-轻量流式语音转文字工具。按一下快捷键，说话，再按一下——你说话的同时，
-文字就进了剪贴板。
+轻量、实时的语音转文字工具。按一下快捷键开口说话——文字在你说话的
+同时就出现（再长的话也不会让你等），再按一下就进剪贴板。
 
 - 说话时实时转写，波形随你的声音平滑起伏
 - 屏幕顶部的浮动弹窗显示实时转写——你可以继续在别的窗口干活
@@ -118,6 +118,7 @@ voiceclip models          # 打开模型管理器
 voiceclip settings        # 打开设置
 voiceclip about           # 打开关于对话框
 voiceclip status          # 查看状态
+voiceclip doctor          # 诊断本机的快捷键、屏幕、工具链
 voiceclip selftest        # 校验内置模型
 voiceclip quit            # 退出应用
 voiceclip --version       # 打印版本
@@ -127,7 +128,7 @@ voiceclip --version       # 打印版本
 
 ```sh
 ./install.sh                          # 虚拟环境 + 依赖 + 启动器
-tools/build_deb.sh                    # 生成 voiceclip_0.0.2_x86_64.deb
+tools/build_deb.sh                    # 生成 VoiceClip-Desktop-v0.0.2-Linux-x86_64.deb
 ```
 
 `tools/build_deb.sh` 会把应用、内置运行时依赖和默认模型打包成一个独立的

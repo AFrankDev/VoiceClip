@@ -23,8 +23,9 @@
 > **Fully on-device.** Your voice never leaves your machine — no cloud,
 > no accounts.
 
-Lightweight streaming speech-to-text dictation. Press one hotkey,
-speak, press again — the text lands in your clipboard while you talk.
+Lightweight, real-time speech-to-text dictation. Press one hotkey and
+talk — text appears while you are still talking (a long speech never
+makes you wait), press again and it lands in your clipboard.
 
 - Live transcription while you speak, with a smooth frequency waveform that
   moves with your voice
@@ -139,6 +140,7 @@ voiceclip models          # open the Model Manager
 voiceclip settings        # open Settings
 voiceclip about           # open the About dialog
 voiceclip status          # show state
+voiceclip doctor          # diagnose hotkey, screen, tools on this machine
 voiceclip selftest        # verify the shipped model
 voiceclip quit            # exit the app
 voiceclip --version       # print version
@@ -148,7 +150,7 @@ voiceclip --version       # print version
 
 ```sh
 ./install.sh                          # virtualenv + dependencies + launcher
-tools/build_deb.sh                    # produce voiceclip_0.0.2_x86_64.deb
+tools/build_deb.sh                    # produce VoiceClip-Desktop-v0.0.2-Linux-x86_64.deb
 ```
 
 `tools/build_deb.sh` packages the app, the vendored runtime dependencies and

@@ -132,7 +132,7 @@
   <text class="label" x="40" y="1180">PACKAGING · ONE INSTALLER</text>
   <text class="f" x="1160" y="1180" text-anchor="end">tools/build_deb.sh · DEBIAN/</text>
   <rect class="cell" x="40" y="1198" width="360" height="80" rx="14"/>
-  <text class="t" x="60" y="1230">voiceclip_0.0.2_x86_64.deb</text>
+  <text class="t" x="60" y="1230" font-size="14">VoiceClip-Desktop-v0.0.2-Linux-x86_64.deb</text>
   <text class="m" x="60" y="1258">one file from the Releases page</text>
   <rect class="cell" x="420" y="1198" width="360" height="80" rx="14"/>
   <text class="t" x="440" y="1230">Everything bundled</text>
