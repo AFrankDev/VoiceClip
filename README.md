@@ -84,6 +84,20 @@ and verified against the engine before it is installed — incompatible models
 are rejected with a clear message. Downloads use a domestic mirror, no login
 or token needed, with automatic retries.
 
+## Languages
+
+VoiceClip transcribes whatever language you speak — switch per session or
+pin one in Settings.
+
+- **English** — bundled default, works offline out of the box
+- **25 languages** with Parakeet v3 — the highest multilingual accuracy
+- **99 languages** with Whisper — including Chinese, Russian, Spanish,
+  German, French, Portuguese, Japanese, Korean, Italian, Arabic, Hindi,
+  Turkish, Vietnamese and Polish
+
+Language pinning keeps the output script clean: pin English and you always
+get Latin letters, pin Chinese and you always get Chinese characters.
+
 ## Commands
 
 ```sh
