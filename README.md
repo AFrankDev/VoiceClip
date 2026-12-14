@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" width="130" alt="VoiceClip logo">
+</p>
+
 # VoiceClip
 
 > **Beta software.** VoiceClip is in beta — core features work and are tested,
@@ -86,17 +90,16 @@ or token needed, with automatic retries.
 
 ## Languages
 
-VoiceClip transcribes whatever language you speak — switch per session or
-pin one in Settings.
+Pick a language per session, or pin one in Settings.
 
-- **English** — bundled default, works offline out of the box
-- **25 languages** with Parakeet v3 — the highest multilingual accuracy
-- **99 languages** with Whisper — including Chinese, Russian, Spanish,
-  German, French, Portuguese, Japanese, Korean, Italian, Arabic, Hindi,
-  Turkish, Vietnamese and Polish
+- **English** — bundled, works offline
+- **25 languages** — Parakeet v3
+- **99 languages** — Whisper: Chinese, Russian, Spanish, German, French,
+  Portuguese, Japanese, Korean, Italian, Arabic, Hindi, Turkish, Vietnamese,
+  Polish and more
 
-Language pinning keeps the output script clean: pin English and you always
-get Latin letters, pin Chinese and you always get Chinese characters.
+Pinning keeps the output script right — English gives Latin letters,
+Chinese gives Chinese characters.
 
 ## Commands
 
