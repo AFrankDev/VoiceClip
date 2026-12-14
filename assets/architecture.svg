@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1475" font-family="Inter, Noto Sans, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">VoiceClip architecture</title>
+<desc id="d">VoiceClip system architecture. Interface: main window, live popup, top-bar indicator and command line, all talking to one dictation core over a local socket. The core: a self-binding global hotkey starts continuous capture, a five-stage noise chain cleans the audio, an on-device streaming model on the CPU produces partial text shown in a live popup while the user speaks, readability clean-up applies sentence casing, punctuation and language pin, and the result lands in the clipboard. Model catalog: bundled English model, Parakeet 25 languages, Whisper 99 languages, any Hugging Face link. Packaging: one deb bundle with vendored runtime, default model, icons and menu entry. Everything runs on your device — no cloud, no accounts. Windows build coming soon.</desc>
+  <style>
+    .label { font-size: 13px; font-weight: 700; letter-spacing: .08em; fill: #667085; }
+    .h { font-size: 20px; font-weight: 700; fill: #16181d; }
+    .t { font-size: 18px; font-weight: 600; fill: #16181d; }
+    .m { font-size: 16px; fill: #667085; }
+    .hb { font-size: 20px; font-weight: 700; fill: #1b4fd8; }
+    .mb { font-size: 16px; fill: #2f4ea8; }
+    .f { font-size: 13px; font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; fill: #8b95a5; }
+    .panel { fill: #f5f7fb; stroke: #d0d5dd; stroke-width: 1.5; }
+    .panel2 { fill: #eef2f6; stroke: #d0d5dd; stroke-width: 1.2; }
+    .cell { fill: #ffffff; stroke: #d0d5dd; stroke-width: 1.2; }
+    .blue { fill: #e7efff; stroke: #2f6fed; stroke-width: 1.5; }
+    .arrow { stroke: #2f6fed; stroke-width: 2; fill: none; marker-end: url(#a); }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fed"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="1475" fill="#ffffff"/>
+
+  <!-- INTERFACE -->
+  <rect id="interface" class="panel" x="20" y="20" width="1160" height="230" rx="14"/>
+  <text class="label" x="40" y="48">INTERFACE · WHAT YOU SEE</text>
+  <text class="f" x="1160" y="48" text-anchor="end">voiceclip/app.py · indicator.py</text>
+  <rect class="cell" x="40" y="66" width="360" height="70" rx="14"/>
+  <text class="t" x="60" y="96">Main window</text>
+  <text class="f" x="380" y="96" text-anchor="end">app.py</text>
+  <text class="m" x="60" y="124">Start · language · models · settings</text>
+  <rect class="cell" x="420" y="66" width="360" height="70" rx="14"/>
+  <text class="t" x="440" y="96">Live popup</text>
+  <text class="f" x="760" y="96" text-anchor="end">popup.py</text>
+  <text class="m" x="440" y="124">Transcript floats while you speak</text>
+  <rect class="cell" x="800" y="66" width="360" height="70" rx="14"/>
+  <text class="t" x="820" y="96">Top-bar indicator</text>
+  <text class="f" x="1140" y="96" text-anchor="end">indicator.py</text>
+  <text class="m" x="820" y="124">Show · Toggle dictation · Settings · Quit</text>
+  <rect class="cell" x="40" y="152" width="540" height="70" rx="14"/>
+  <text class="t" x="60" y="182">Command line</text>
+  <text class="f" x="560" y="182" text-anchor="end">cli.py</text>
+  <text class="m" x="60" y="210">voiceclip toggle · show · models · status</text>
+  <rect class="cell" x="600" y="152" width="560" height="70" rx="14"/>
+  <text class="t" x="620" y="182">One core, many doors</text>
+  <text class="f" x="1140" y="182" text-anchor="end">ipc.py · controller.py</text>
+  <text class="m" x="620" y="210">GUI, popup and CLI talk over a local socket</text>
+  <path class="arrow" d="M600,250 L600,300"/>
+
+  <!-- DICTATION CORE -->
+  <rect id="core" class="panel" x="20" y="300" width="1160" height="800" rx="14"/>
+  <text class="label" x="40" y="330">DICTATION CORE · ONE PROCESS, LOCAL IPC</text>
+  <text class="f" x="1160" y="330" text-anchor="end">voiceclip/*.py</text>
+
+  <!-- left column: the voice path -->
+  <rect class="panel2" x="40" y="350" width="560" height="90" rx="14"/>
+  <text class="h" x="60" y="382">Global hotkey — it binds itself</text>
+  <text class="f" x="580" y="382" text-anchor="end">hotkey.py</text>
+  <text class="m" x="60" y="410">portal › GNOME settings › X11 grab › evdev</text>
+  <text class="m" x="60" y="436">changeable in Settings</text>
+  <path class="arrow" d="M320,440 L320,472"/>
+
+  <rect class="panel2" x="40" y="476" width="560" height="90" rx="14"/>
+  <text class="h" x="60" y="508">Continuous capture</text>
+  <text class="f" x="580" y="508" text-anchor="end">audio.py</text>
+  <text class="m" x="60" y="536">mic · headset · USB — streams the whole time</text>
+  <text class="m" x="60" y="562">no waiting for you to finish talking</text>
+  <path class="arrow" d="M320,566 L320,598"/>
+
+  <rect class="panel2" x="40" y="602" width="560" height="90" rx="14"/>
+  <text class="h" x="60" y="634">Noise chain — five stages</text>
+  <text class="f" x="580" y="634" text-anchor="end">dsp.py</text>
+  <text class="m" x="60" y="662">high-pass › AGC › echo cancel › neural denoise › VAD</text>
+  <text class="m" x="60" y="688">presets: lecture · meeting · interview</text>
+  <path class="arrow" d="M320,692 L320,724"/>
+
+  <rect class="panel2" x="40" y="728" width="560" height="90" rx="14"/>
+  <text class="h" x="60" y="760">Streaming speech-to-text</text>
+  <text class="f" x="580" y="760" text-anchor="end">engine.py</text>
+  <text class="m" x="60" y="788">on-device model running on your CPU</text>
+  <text class="m" x="60" y="814">partial text in about a second</text>
+  <path class="arrow" d="M320,818 L320,850"/>
+
+  <rect class="panel2" x="40" y="854" width="560" height="90" rx="14"/>
+  <text class="h" x="60" y="886">Readability clean-up</text>
+  <text class="f" x="580" y="886" text-anchor="end">textpost.py · punctuator.py</text>
+  <text class="m" x="60" y="914">sentence case · full stops instead of ALL CAPS</text>
+  <text class="m" x="60" y="940">language pin keeps the script right</text>
+  <path class="arrow" d="M320,944 L320,976"/>
+
+  <rect class="blue" x="40" y="980" width="560" height="90" rx="14"/>
+  <text class="hb" x="60" y="1012">Clipboard</text>
+  <text class="f" x="580" y="1012" text-anchor="end">clipboard.py</text>
+  <text class="mb" x="60" y="1040">press the hotkey again — newest dictation</text>
+  <text class="mb" x="60" y="1066">replaces the previous text</text>
+
+  <!-- right column: models, live view, settings -->
+  <rect class="panel2" x="630" y="350" width="530" height="360" rx="14"/>
+  <text class="label" x="650" y="380">MODEL CATALOG · DOWNLOADABLE</text>
+  <text class="f" x="1140" y="380" text-anchor="end">catalog.py</text>
+  <rect class="cell" x="650" y="400" width="490" height="64" rx="14"/>
+  <text class="t" x="670" y="428">English — bundled (71 MB)</text>
+  <text class="m" x="670" y="454">ships in the installer, works offline</text>
+  <rect class="cell" x="650" y="476" width="490" height="64" rx="14"/>
+  <text class="t" x="670" y="504">Parakeet v3 — 25 languages</text>
+  <text class="m" x="670" y="530">640 MB · built-in catalog</text>
+  <rect class="cell" x="650" y="552" width="490" height="64" rx="14"/>
+  <text class="t" x="670" y="580">Whisper — 99 languages</text>
+  <text class="m" x="670" y="606">100 MB – 1.7 GB · built-in catalog</text>
+  <rect class="cell" x="650" y="628" width="490" height="64" rx="14"/>
+  <text class="t" x="670" y="656">Any Hugging Face link</text>
+  <text class="m" x="670" y="682">checked and verified before install</text>
+  <path class="arrow" d="M630,690 L615,690 L615,760 L600,760"/>
+
+  <path class="arrow" d="M600,790 L615,790 L615,899 L630,899"/>
+  <rect class="blue" x="630" y="854" width="530" height="90" rx="14"/>
+  <text class="hb" x="650" y="886">Live popup</text>
+  <text class="f" x="1140" y="886" text-anchor="end">popup.py</text>
+  <text class="mb" x="650" y="912">text appears while you are still talking</text>
+  <text class="mb" x="650" y="938">keep working in other windows</text>
+
+  <rect class="panel2" x="630" y="964" width="530" height="90" rx="14"/>
+  <text class="h" x="650" y="996">Settings &amp; Model Manager</text>
+  <text class="f" x="1140" y="996" text-anchor="end">app.py · config.py</text>
+  <text class="m" x="650" y="1024">change hotkey, language, noise presets</text>
+  <text class="m" x="650" y="1050">install or remove models with progress</text>
+
+  <path class="arrow" d="M600,1100 L600,1150"/>
+
+  <!-- PACKAGING -->
+  <rect id="packaging" class="panel" x="20" y="1150" width="1160" height="150" rx="14"/>
+  <text class="label" x="40" y="1180">PACKAGING · ONE INSTALLER</text>
+  <text class="f" x="1160" y="1180" text-anchor="end">tools/build_deb.sh · DEBIAN/</text>
+  <rect class="cell" x="40" y="1198" width="360" height="80" rx="14"/>
+  <text class="t" x="60" y="1230">voiceclip_0.0.2_x86_64.deb</text>
+  <text class="m" x="60" y="1258">one file from the Releases page</text>
+  <rect class="cell" x="420" y="1198" width="360" height="80" rx="14"/>
+  <text class="t" x="440" y="1230">Everything bundled</text>
+  <text class="m" x="440" y="1258">runtime · dependencies · default model</text>
+  <rect class="cell" x="800" y="1198" width="360" height="80" rx="14"/>
+  <text class="t" x="820" y="1230">Desktop integration</text>
+  <text class="m" x="820" y="1258">icons · menu entry · voiceclip selftest</text>
+  <path class="arrow" d="M600,1300 L600,1345"/>
+
+  <!-- SYSTEM BAR -->
+  <rect class="blue" x="20" y="1345" width="1160" height="110" rx="14"/>
+  <text class="hb" x="60" y="1382">Your device — CPU inference · microphone · clipboard · filesystem</text>
+  <text class="mb" x="60" y="1412">No cloud, no accounts — your voice never leaves your machine</text>
+  <text class="mb" x="60" y="1440">Windows build coming soon</text>
+</svg>

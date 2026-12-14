@@ -45,6 +45,19 @@ speak, press again — the text lands in your clipboard while you talk.
 - Install more models from the built-in catalog or by pasting any Hugging Face
   model link
 
+## How it works
+
+Press the hotkey once to start and again to stop — nothing waits for you to
+finish talking. Here is the whole system: every stage, and the source file
+behind it.
+
+<p align="center">
+  <img src="assets/architecture.svg" alt="VoiceClip architecture — interface, dictation core, audio-to-text pipeline, model catalog and packaging" width="100%">
+</p>
+
+Capture, noise reduction, the model and the clipboard all run on your device —
+no cloud, no accounts.
+
 ## Requirements
 
 - Linux with PipeWire (`pw-cat`) and GTK 4
