@@ -2,7 +2,7 @@
   <img src="assets/wordmark.png" alt="VoiceClip" width="420">
 </p>
 
-# VoiceClip: streaming speech-to-text dictation for Linux
+# VoiceClip: streaming speech-to-text dictation
 
 [![Release](https://img.shields.io/github/v/release/AFrankDev/VoiceClip?include_prereleases&label=release&color=2ea043)](../../releases)
 [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-4267f5)](LICENSE)
@@ -25,7 +25,7 @@
 > **Fully on-device.** Your voice never leaves your machine — no cloud,
 > no accounts.
 
-Lightweight streaming speech-to-text dictation for Linux. Press one hotkey,
+Lightweight streaming speech-to-text dictation. Press one hotkey,
 speak, press again — the text lands in your clipboard while you talk.
 
 - Live transcription while you speak, with a smooth frequency waveform that

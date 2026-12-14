@@ -638,7 +638,7 @@ class VoiceClipApp:
         box.append(name)
 
         desc = Gtk.Label(
-            label="Streaming speech-to-text dictation for Linux. "
+            label="Streaming speech-to-text dictation. "
             "Press a hotkey, speak, and the text lands in your clipboard "
             "while you talk."
         )
