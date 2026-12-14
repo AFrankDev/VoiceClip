@@ -3,6 +3,16 @@
 > **Beta software.** VoiceClip is in beta — core features work and are tested,
 > but expect rough edges and possible breaking changes between releases.
 
+> **Now at 0.0.2 — the cross-distribution release.** Works on every Linux
+> desktop (GNOME, KDE, XFCE, i3, and more), not just the machine it was
+> developed on. [Release notes and downloads](../../releases/tag/v0.0.2)
+
+> **Windows version coming very soon.** Linux builds are available today; the
+> native Windows build is the next milestone.
+
+> **Your voice never leaves your device.** No cloud, no accounts — your
+> meetings and lectures are transcribed on-device and stay there.
+
 Lightweight streaming speech-to-text dictation for Linux. Press one hotkey,
 speak, press again — the text lands in your clipboard while you talk.
 
@@ -26,9 +36,6 @@ speak, press again — the text lands in your clipboard while you talk.
 - Ships with the accurate English model (70 MB), runs on CPU with low memory use
 - Install more models from the built-in catalog or by pasting any Hugging Face
   model link
-
-> **Windows support is coming soon.** VoiceClip is Linux-first today; a native
-> Windows build is the next milestone.
 
 ## Requirements
 
