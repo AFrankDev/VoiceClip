@@ -1,10 +1,17 @@
 <p align="center">
-  <img src="assets/logo.svg" width="130" alt="VoiceClip logo">
+  <img src="assets/wordmark.png" alt="VoiceClip" width="420">
 </p>
 
-# VoiceClip
+# VoiceClip: streaming speech-to-text dictation for Linux
 
-**English** | [中文](README.zh-CN.md) | [Русский](README.ru.md)
+[![Release](https://img.shields.io/github/v/release/AFrankDev/VoiceClip?include_prereleases&label=release&color=2ea043)](../../releases)
+[![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-4267f5)](LICENSE)
+![Linux](https://img.shields.io/badge/platform-Linux-111111?logo=linux&logoColor=white)
+![Python 3.14+](https://img.shields.io/badge/python-3.14%2B-3776AB?logo=python&logoColor=white)
+
+**[English](README.md) | [中文](README.zh-CN.md) | [Русский](README.ru.md)**
+
+**[Download .deb](../../releases) · [Release notes](../../releases/tag/v0.0.2) · [Report an issue](../../issues)**
 
 > **Beta software.** VoiceClip is in beta — core features work and are tested,
 > but expect rough edges and possible breaking changes between releases.

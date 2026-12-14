@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" width="130" alt="VoiceClip logo">
+  <img src="assets/wordmark.png" alt="VoiceClip" width="420">
 </p>
 
 # VoiceClip
