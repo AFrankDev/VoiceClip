@@ -6,7 +6,7 @@
 
 [![Release](https://img.shields.io/github/v/release/AFrankDev/VoiceClip?include_prereleases&label=release&color=2ea043)](../../releases)
 [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-4267f5)](LICENSE)
-![Linux](https://img.shields.io/badge/platform-Linux-111111?logo=linux&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-111111)
 ![Python 3.14+](https://img.shields.io/badge/python-3.14%2B-3776AB?logo=python&logoColor=white)
 
 **[English](README.md) | [中文](README.zh-CN.md) | [Русский](README.ru.md)**
@@ -16,11 +16,9 @@
 > **Beta software.** VoiceClip is in beta — core features work and are tested,
 > but expect rough edges and possible breaking changes between releases.
 
-> **0.0.2 is out — VoiceClip now runs on every Linux desktop**, not just the
-> machine it was built on: GNOME, KDE, XFCE, i3 and more.
+> **0.0.2 is out — Linux and Windows.** VoiceClip runs on every Linux desktop
+> (GNOME, KDE, XFCE, i3 and more) and now ships a Windows installer.
 > [Release notes and downloads](../../releases/tag/v0.0.2)
->
-> **Windows build coming soon.** Linux is available today.
 >
 > **Fully on-device.** Your voice never leaves your machine — no cloud,
 > no accounts.
@@ -60,9 +58,11 @@ no cloud, no accounts.
 
 ## Requirements
 
-- Linux with PipeWire (`pw-cat`) and GTK 4
-- Python 3.14+
-- `wl-clipboard` (Wayland) or `xclip` (X11)
+- **Linux:** PipeWire (`pw-cat`) and GTK 4, Python 3.14+,
+  `wl-clipboard` (Wayland) or `xclip` (X11) — the `.deb` bundles everything
+  else
+- **Windows:** nothing to install first — the setup is self-contained
+  (Python is only needed if you build it yourself)
 
 The global hotkey needs no extra setup on GNOME, KDE or X11 sessions. On
 minimal/window-manager setups it falls back to evdev, which reads
@@ -72,14 +72,20 @@ never need this).
 
 ## Install
 
-Grab `voiceclip_0.0.2_x86_64.deb` from the [Releases](../../releases) page —
-everything (app, dependencies, default model, icons, menu entry) is bundled —
-then:
+**Linux** — grab `VoiceClip-Desktop-v0.0.2-Linux-x86_64.deb` from the
+[Releases](../../releases) page — everything (app, dependencies, default
+model, icons, menu entry) is bundled — then:
 
 ```sh
-sudo dpkg -i voiceclip_0.0.2_x86_64.deb
+sudo dpkg -i VoiceClip-Desktop-v0.0.2-Linux-x86_64.deb
 voiceclip
 ```
+
+**Windows** — grab `VoiceClip-Desktop-v0.0.2-Windows-x64.exe` from the
+[Releases](../../releases) page and double-click the setup. It installs
+per-user (no admin needed) with Start Menu and desktop shortcuts, puts
+`voiceclip` on your PATH, asks for microphone consent before installing,
+and uninstalls from Settings -> Apps.
 
 Build the package with `tools/build_deb.sh`, or install from a source
 checkout with `./install.sh`.

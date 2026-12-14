@@ -9,11 +9,9 @@
 > **测试版软件。** VoiceClip 目前是 beta 版——核心功能可用，也经过了测试，
 > 但可能会有粗糙的地方，版本之间也可能有不兼容的改动。
 
-> **0.0.2 已发布——VoiceClip 现在可以在所有 Linux 桌面上运行**，不再只限于
-> 开发它的那台机器：GNOME、KDE、XFCE、i3 等。
+> **0.0.2 已发布——Linux 和 Windows。** VoiceClip 可以在所有 Linux 桌面上
+> 运行：GNOME、KDE、XFCE、i3 等，现在也提供 Windows 安装包。
 > [发布说明与下载](../../releases/tag/v0.0.2)
->
-> **Windows 版本即将推出。** 目前提供 Linux 版本。
 >
 > **完全在本机运行。** 你的声音不会离开这台电脑——没有云端，没有账号。
 
@@ -46,9 +44,10 @@
 
 ## 系统要求
 
-- 装有 PipeWire（`pw-cat`）和 GTK 4 的 Linux
-- Python 3.14+
-- `wl-clipboard`（Wayland）或 `xclip`（X11）
+- **Linux：** PipeWire（`pw-cat`）和 GTK 4、Python 3.14+、
+  `wl-clipboard`（Wayland）或 `xclip`（X11）——其余全部由 `.deb` 打包
+- **Windows：** 无需预装任何东西——安装包自包含
+  （只有自己构建时才需要 Python）
 
 全局快捷键在 GNOME、KDE、X11 会话上不需要任何额外设置。在精简的窗口管理器
 环境下会回退到 evdev（读取 `/dev/input`）——如果你的用户没有权限，运行
@@ -57,13 +56,19 @@
 
 ## 安装
 
-从 [Releases](../../releases) 页面下载 `voiceclip_0.0.2_x86_64.deb`——
-应用、依赖、默认模型、图标、菜单项全部打包在内——然后：
+**Linux** —— 从 [Releases](../../releases) 页面下载
+`VoiceClip-Desktop-v0.0.2-Linux-x86_64.deb`——应用、依赖、默认模型、
+图标、菜单项全部打包在内——然后：
 
 ```sh
-sudo dpkg -i voiceclip_0.0.2_x86_64.deb
+sudo dpkg -i VoiceClip-Desktop-v0.0.2-Linux-x86_64.deb
 voiceclip
 ```
+
+**Windows** —— 从 [Releases](../../releases) 页面下载
+`VoiceClip-Desktop-v0.0.2-Windows-x64.exe`，双击安装。按用户安装
+（不需要管理员权限），创建开始菜单和桌面快捷方式，把 `voiceclip` 加入
+PATH，安装前会征求麦克风使用同意，从 设置 -> 应用 即可卸载。
 
 想自己构建的话用 `tools/build_deb.sh`，或者在源码目录里运行 `./install.sh` 安装。
 
